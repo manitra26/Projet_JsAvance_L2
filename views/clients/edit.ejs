@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier un Client</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- STYLE CSS PERSONNALISÉ POUR LE FORMULAIRE -->
+    <style>
+        .form-modern {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 0;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: none;
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .form-body {
+            padding: 40px;
+        }
+        
+        .form-group-modern {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-label-modern {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-label-modern i {
+            margin-right: 10px;
+            color: #667eea;
+        }
+        
+        .form-control-modern {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+        
+        .form-control-modern:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background-color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-form-modern {
+            border-radius: 12px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
+            color: white;
+        }
+        
+        .btn-cancel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+        }
+        
+        .input-icon {
+            position: relative;
+        }
+        
+        .input-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            z-index: 2;
+        }
+        
+        .input-icon .form-control-modern {
+            padding-left: 45px;
+        }
+        
+        .required-star {
+            color: #dc3545;
+            margin-left: 4px;
+        }
+        
+        .form-row-modern {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        /* Styles pour la validation */
+        .is-valid {
+            border-color: #28a745 !important;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25) !important;
+        }
+        
+        .is-invalid {
+            border-color: #dc3545 !important;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+        }
+        
+        .valid-feedback {
+            display: none;
+            color: #28a745;
+            font-size: 0.875em;
+            margin-top: 5px;
+        }
+        
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+            font-size: 0.875em;
+            margin-top: 5px;
+        }
+        
+        .was-validated .valid-feedback,
+        .was-validated .invalid-feedback {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row-modern {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-body {
+                padding: 20px;
+            }
+        }
+        
+        .animation-fade-in {
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-modern">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="form-card animation-fade-in">
+                        <!-- HEADER DU FORMULAIRE -->
+                        <div class="form-header">
+                            <h1 class="display-5 fw-bold mb-3">
+                                <i class="fas fa-user-edit me-2"></i>Modifier le Client
+                            </h1>
+                            <p class="lead mb-0">Modifiez les informations du client</p>
+                        </div>
+                        
+                        <!-- CORPS DU FORMULAIRE -->
+                        <div class="form-body">
+                            <form action="/clients/edit/<%= client.id %>" method="POST" class="needs-validation" novalidate id="clientForm">
+                                <!-- SECTION INFORMATIONS PERSONNELLES -->
+                                <h5 class="text-primary mb-3">
+                                    <i class="fas fa-user-circle me-2"></i>Informations personnelles
+                                </h5>
+                                
+                                <div class="form-row-modern">
+                                    <div class="form-group-modern">
+                                        <label for="nom" class="form-label-modern">
+                                            <i class="fas fa-signature"></i>Nom complet<span class="required-star">*</span>
+                                        </label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-user"></i>
+                                            <input type="text" class="form-control-modern" id="nom" name="nom" 
+                                                   value="<%= client.nom %>" required 
+                                                   pattern="[A-Za-zÀ-ÿ\s\-]{2,50}"
+                                                   maxlength="50">
+                                        </div>
+                                        <div class="valid-feedback">Nom valide</div>
+                                        <div class="invalid-feedback">Le nom doit contenir entre 2 et 50 caractères (lettres seulement)</div>
+                                    </div>
+                                    
+                                    <div class="form-group-modern">
+                                        <label for="telephone" class="form-label-modern">
+                                            <i class="fas fa-phone"></i>Téléphone<span class="required-star">*</span>
+                                        </label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-mobile-alt"></i>
+                                            <input type="tel" class="form-control-modern" id="telephone" name="telephone" 
+                                                   value="<%= client.telephone %>" required
+                                                   pattern="[0-9]{10}"
+                                                   maxlength="10"
+                                                   title="10 chiffres maximum (ex: 0341234567)">
+                                        </div>
+                                        <div class="valid-feedback">Téléphone valide</div>
+                                        <div class="invalid-feedback">Le numéro doit contenir exactement 10 chiffres</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- SECTION COORDONNÉES -->
+                                <h5 class="text-primary mb-3 mt-4">
+                                    <i class="fas fa-address-book me-2"></i>Coordonnées
+                                </h5>
+                                
+                                <div class="form-group-modern">
+                                    <label for="email" class="form-label-modern">
+                                        <i class="fas fa-envelope"></i>Adresse email<span class="required-star">*</span>
+                                    </label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-at"></i>
+                                        <input type="email" class="form-control-modern" id="email" name="email" 
+                                               value="<%= client.email %>" required
+                                               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                                               maxlength="100">
+                                    </div>
+                                    <div class="valid-feedback">Email valide</div>
+                                    <div class="invalid-feedback">Veuillez entrer une adresse email valide</div>
+                                </div>
+                                
+                                <div class="form-group-modern">
+                                    <label for="adresse" class="form-label-modern">
+                                        <i class="fas fa-map-marker-alt"></i>Adresse complète<span class="required-star">*</span>
+                                    </label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-home"></i>
+                                        <textarea class="form-control-modern" id="adresse" name="adresse" 
+                                                  required rows="3" maxlength="200"><%= client.adresse %></textarea>
+                                    </div>
+                                    <div class="valid-feedback">Adresse valide</div>
+                                    <div class="invalid-feedback">Veuillez entrer une adresse complète</div>
+                                </div>
+                                
+                                <!-- BOUTONS -->
+                                <div class="d-flex gap-3 justify-content-end mt-4 pt-3 border-top">
+                                    <a href="/clients" class="btn btn-cancel btn-form-modern">
+                                        <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                                    </a>
+                                    <button type="submit" class="btn btn-submit btn-form-modern" id="submitBtn">
+                                        <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('clientForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Regex pour la validation - CORRIGÉE pour 10 chiffres exactement
+            const regexLettresEspaceTrait = /^[A-Za-zÀ-ÿ\s\-]*$/;
+            const regexEmail = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+            const regexTelephone = /^[0-9]{10}$/; // exactement 10 chiffres
+
+            // Validation Bootstrap
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!validateForm()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })();
+
+            // Contrôle en temps réel pour le nom (lettres seulement)
+            document.getElementById('nom').addEventListener('input', function() {
+                this.value = this.value.replace(/[^A-Za-zÀ-ÿ\s\-]/g, '');
+                validateField(this);
+            });
+
+            // Contrôle en temps réel pour l'email (minuscules seulement)
+            document.getElementById('email').addEventListener('input', function() {
+                this.value = this.value.toLowerCase();
+                this.value = this.value.replace(/\s/g, '');
+                validateField(this);
+            });
+
+            // Contrôle en temps réel pour le téléphone (chiffres seulement, max 10)
+            document.getElementById('telephone').addEventListener('input', function() {
+                // Supprimer tout sauf les chiffres
+                this.value = this.value.replace(/[^0-9]/g, '');
+                
+                // Limiter à 10 caractères
+                if (this.value.length > 10) {
+                    this.value = this.value.substring(0, 10);
+                }
+                
+                validateField(this);
+            });
+
+            // Animation des champs au focus
+            const inputs = document.querySelectorAll('.form-control-modern');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('focused');
+                    validateField(this);
+                });
+            });
+
+            // Fonction de validation d'un champ
+            function validateField(field) {
+                const value = field.value.trim();
+                field.classList.remove('is-valid', 'is-invalid');
+                
+                if (field.hasAttribute('required') && !value) {
+                    field.classList.add('is-invalid');
+                    return false;
+                }
+                
+                switch(field.id) {
+                    case 'nom':
+                        if (!regexLettresEspaceTrait.test(value) || value.length < 2 || value.length > 50) {
+                            field.classList.add('is-invalid');
+                            return false;
+                        }
+                        break;
+                        
+                    case 'email':
+                        if (!regexEmail.test(value)) {
+                            field.classList.add('is-invalid');
+                            return false;
+                        }
+                        break;
+                        
+                    case 'telephone':
+                        // Vérification exactement 10 chiffres
+                        if (!regexTelephone.test(value)) {
+                            field.classList.add('is-invalid');
+                            return false;
+                        }
+                        break;
+                        
+                    case 'adresse':
+                        if (value.length < 5) {
+                            field.classList.add('is-invalid');
+                            return false;
+                        }
+                        break;
+                }
+                
+                if (value) {
+                    field.classList.add('is-valid');
+                }
+                return true;
+            }
+
+            // Validation complète du formulaire
+            function validateForm() {
+                let isValid = true;
+                const fields = ['nom', 'email', 'telephone', 'adresse'];
+                
+                fields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (!validateField(field)) {
+                        isValid = false;
+                    }
+                });
+                
+                submitBtn.disabled = !isValid;
+                return isValid;
+            }
+
+            // Validation en temps réel
+            inputs.forEach(input => {
+                input.addEventListener('input', validateForm);
+                input.addEventListener('blur', validateForm);
+            });
+
+            // Gestion des erreurs serveur
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('error')) {
+                showErrorToast(urlParams.get('error'));
+            }
+            
+            function showErrorToast(message) {
+                const toast = document.createElement('div');
+                toast.className = 'alert alert-danger alert-dismissible fade show position-fixed';
+                toast.style.top = '20px';
+                toast.style.right = '20px';
+                toast.style.zIndex = '9999';
+                toast.innerHTML = `
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 5000);
+            }
+
+            // Validation initiale
+            validateForm();
+            
+            // Focus sur le premier champ
+            setTimeout(() => {
+                document.getElementById('nom').focus();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

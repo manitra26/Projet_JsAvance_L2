@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Commandes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container-fluid {
+            padding: 10px;
+        }
+
+        .header-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .stats-card {
+            border: none;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .stats-card:hover::before {
+            left: 100%;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .stats-card .card-body {
+            padding: 25px 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-card.bg-primary { background: var(--primary-gradient) !important; }
+        .stats-card.bg-success { background: var(--success-gradient) !important; }
+        .stats-card.bg-warning { background: var(--warning-gradient) !important; }
+        .stats-card.bg-info { background: var(--info-gradient) !important; }
+        .stats-card.bg-danger { background: var(--danger-gradient) !important; }
+
+        .card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .card-text {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        .search-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .table tbody td {
+            padding: 12px;
+            vertical-align: middle;
+            border-color: #f1f3f4;
+            text-align: center;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01);
+            transition: all 0.2s ease;
+        }
+
+        .date-group-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-livree { background: #d4edda; color: #155724; }
+        .status-attente { background: #fff3cd; color: #856404; }
+        .status-validee { background: #cce7ff; color: #004085; }
+        .status-annulee { background: #f8d7da; color: #721c24; }
+
+        .btn-action {
+            margin: 2px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .grand-total {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .stats-card:nth-child(1) { animation-delay: 0.1s; }
+        .stats-card:nth-child(2) { animation-delay: 0.2s; }
+        .stats-card:nth-child(3) { animation-delay: 0.3s; }
+        .stats-card:nth-child(4) { animation-delay: 0.4s; }
+        .stats-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .input-group {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .form-control {
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+        }
+
+        .btn-outline-secondary {
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="display-5 fw-bold text-gradient">Liste des Commandes</h1>
+                <a href="/commandes/create" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Ajouter une commande
+                </a>
+            </div>
+        </div>
+
+        <!-- Section des statistiques -->
+        <div class="row mb-4">
+            <div class="col-md-2">
+                <div class="card text-white stats-card bg-primary">
+                    <div class="card-body text-center">
+                        <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                        <h5 class="card-title">Total Commandes</h5>
+                        <p class="card-text"><%= commandes.length %></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white stats-card bg-success">
+                    <div class="card-body text-center">
+                        <i class="fas fa-check-circle fa-2x mb-2"></i>
+                        <h5 class="card-title">Livrées</h5>
+                        <p class="card-text"><%= commandesLivreesCount %></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white stats-card bg-warning">
+                    <div class="card-body text-center">
+                        <i class="fas fa-clock fa-2x mb-2"></i>
+                        <h5 class="card-title">En Attente</h5>
+                        <p class="card-text"><%= commandesAttenteCount %></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white stats-card bg-info">
+                    <div class="card-body text-center">
+                        <i class="fas fa-thumbs-up fa-2x mb-2"></i>
+                        <h5 class="card-title">Validées</h5>
+                        <p class="card-text"><%= commandesValideesCount %></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white stats-card bg-danger">
+                    <div class="card-body text-center">
+                        <i class="fas fa-times-circle fa-2x mb-2"></i>
+                        <h5 class="card-title">Annulées</h5>
+                        <p class="card-text"><%= commandesAnnuleesCount %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <form action="/commandes" method="GET">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="search" placeholder="🔍 Rechercher par client, produit ou ID..." value="<%= search || '' %>">
+                    <button type="submit" class="btn btn-outline-secondary">
+                        <i class="fas fa-search me-2"></i>Rechercher
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-container">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Client</th>
+                        <th>Produit</th>
+                        <th>Quantité</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Total</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% const commandesParDate = {};
+                    commandes.forEach(commande => {
+                        const date = new Date(commande.date_commande).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/[\/]/g, '-');
+                        if (!commandesParDate[date]) {
+                            commandesParDate[date] = [];
+                        }
+                        commandesParDate[date].push(commande);
+                    });
+                    let grandTotal = 0;
+                    for (const date in commandesParDate) {
+                        let totalParDate = 0;
+                        commandesParDate[date].forEach(commande => {
+                            totalParDate += commande.quantite * (commande.prix_unitaire || 0);
+                        });
+                        grandTotal += totalParDate;
+                    %>
+                    <tr class="date-group-header">
+                        <td colspan="6">
+                            <i class="fas fa-calendar me-2"></i>
+                            <strong>Date: <%= date %></strong> 
+                            <span class="ms-2">(Total: <%= totalParDate.toFixed(2) %> Ar)</span>
+                        </td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <% commandesParDate[date].forEach(commande => { 
+                        let statusClass = '';
+                        if (commande.statut === 'livrée') statusClass = 'status-livree';
+                        else if (commande.statut === 'en_attente') statusClass = 'status-attente';
+                        else if (commande.statut === 'validée') statusClass = 'status-validee';
+                        else if (commande.statut === 'annulée') statusClass = 'status-annulee';
+                    %>
+                    <tr>
+                        <td><strong>N°<%= commande.id %></strong></td>
+                        <td><%= commande.client_nom %></td>
+                        <td><%= commande.produit_nom %></td>
+                        <td><%= commande.quantite %></td>
+                        <td><%= new Date(commande.date_commande).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/[\/]/g, '-') %></td>
+                        <td>
+                            <span class="status-badge <%= statusClass %>">
+                                <%= commande.statut %>
+                            </span>
+                        </td>
+                        <td><strong><%= (commande.quantite * (commande.prix_unitaire || 0)).toFixed(2) %> Ar</strong></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="/commandes/edit/<%= commande.id %>" class="btn btn-sm btn-warning btn-action">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="/commandes/delete/<%= commande.id %>" class="btn btn-sm btn-danger btn-action" onclick="return confirm('Confirmer la suppression ?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                                <a href="/commandes/facturer/<%= commande.id %>" class="btn btn-sm btn-success btn-action">
+                                    <i class="fas fa-file-invoice"></i>
+                                </a>
+                                <a href="/commandes/pdf/<%= commande.id %>" class="btn btn-sm btn-info btn-action" target="_blank">
+                                    <i class="fas fa-download"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <% }); %>
+                    <% }; %>
+                    <tr class="grand-total">
+                        <td colspan="6"><strong>GRAND TOTAL</strong></td>
+                        <td><strong><%= grandTotal.toFixed(2) %> Ar</strong></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animation au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.stats-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+            });
+
+            setTimeout(() => {
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.6s ease-out';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>

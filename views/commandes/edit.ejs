@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier Commande</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- STYLE CSS PERSONNALISÉ POUR LE FORMULAIRE -->
+    <style>
+        .form-modern {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 0;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: none;
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .form-body {
+            padding: 40px;
+        }
+        
+        .form-group-modern {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-label-modern {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-label-modern i {
+            margin-right: 10px;
+            color: #667eea;
+        }
+        
+        .form-control-modern {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+        
+        .form-control-modern:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background-color: white;
+            transform: translateY(-2px);
+        }
+        
+        .form-select-modern {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+        
+        .form-select-modern:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background-color: white;
+        }
+        
+        .btn-form-modern {
+            border-radius: 12px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
+            color: white;
+        }
+        
+        .btn-cancel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+        }
+        
+        .input-icon {
+            position: relative;
+        }
+        
+        .input-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            z-index: 2;
+        }
+        
+        .input-icon .form-control-modern,
+        .input-icon .form-select-modern {
+            padding-left: 45px;
+        }
+        
+        .required-star {
+            color: #dc3545;
+            margin-left: 4px;
+        }
+        
+        .form-row-modern {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        /* Styles pour la validation */
+        .is-valid {
+            border-color: #28a745 !important;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25) !important;
+        }
+        
+        .is-invalid {
+            border-color: #dc3545 !important;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+        }
+        
+        .valid-feedback {
+            display: none;
+            color: #28a745;
+            font-size: 0.875em;
+            margin-top: 5px;
+        }
+        
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+            font-size: 0.875em;
+            margin-top: 5px;
+        }
+        
+        .was-validated .valid-feedback,
+        .was-validated .invalid-feedback {
+            display: block;
+        }
+        
+        .character-count {
+            font-size: 0.75em;
+            color: #6c757d;
+            text-align: right;
+            margin-top: 5px;
+        }
+        
+        .character-count.warning {
+            color: #ffc107;
+        }
+        
+        .character-count.danger {
+            color: #dc3545;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row-modern {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-body {
+                padding: 20px;
+            }
+        }
+        
+        .animation-fade-in {
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-en_attente { background: #ffc107; }
+        .status-validee { background: #28a745; }
+        .status-annulee { background: #dc3545; }
+        .status-livree { background: #17a2b8; }
+        
+        .order-info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .order-info h6 {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .order-info p {
+            margin: 5px 0;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-modern">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="form-card animation-fade-in">
+                        <!-- HEADER DU FORMULAIRE -->
+                        <div class="form-header">
+                            <h1 class="display-5 fw-bold mb-3">
+                                <i class="fas fa-edit me-2"></i>Modifier la Commande
+                            </h1>
+                            <p class="lead mb-0">Modifiez les informations de la commande #<%= commande.id %></p>
+                        </div>
+                        
+                        <!-- CORPS DU FORMULAIRE -->
+                        <div class="form-body">
+                            <!-- INFORMATION DE LA COMMANDE -->
+                            <div class="order-info">
+                                <h6><i class="fas fa-info-circle me-2"></i>Informations actuelles</h6>
+                                <p><strong>ID Commande:</strong> N°<%= commande.id %></p>
+                                <p><strong>Date de création:</strong> <%= new Date(commande.date_commande).toLocaleDateString('fr-FR') %></p>
+                                <p><strong>Statut actuel:</strong> 
+                                    <span class="badge 
+                                        <%= commande.statut === 'en_attente' ? 'bg-warning' : '' %>
+                                        <%= commande.statut === 'validée' ? 'bg-success' : '' %>
+                                        <%= commande.statut === 'annulée' ? 'bg-danger' : '' %>
+                                        <%= commande.statut === 'livrée' ? 'bg-info' : '' %>">
+                                        <%= commande.statut %>
+                                    </span>
+                                </p>
+                            </div>
+
+                            <form action="/commandes/edit/<%= commande.id %>" method="POST" class="needs-validation" novalidate id="editForm">
+                                <!-- SECTION INFORMATIONS DE BASE -->
+                                <h5 class="text-primary mb-3">
+                                    <i class="fas fa-info-circle me-2"></i>Informations de base
+                                </h5>
+                                
+                                <div class="form-row-modern">
+                                    <div class="form-group-modern">
+                                        <label for="client_id" class="form-label-modern">
+                                            <i class="fas fa-user"></i>Client<span class="required-star">*</span>
+                                        </label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-users"></i>
+                                            <select name="client_id" id="client_id" class="form-select-modern" required>
+                                                <option value="">Sélectionner un client...</option>
+                                                <% if (clients && clients.length > 0) { %>
+                                                    <% clients.forEach(client => { %>
+                                                        <option value="<%= client.id %>" 
+                                                            <%= client.id == commande.client_id ? 'selected' : '' %>>
+                                                            <%= client.nom %>
+                                                        </option>
+                                                    <% }) %>
+                                                <% } else { %>
+                                                    <option value="">Aucun client disponible</option>
+                                                <% } %>
+                                            </select>
+                                        </div>
+                                        <div class="valid-feedback">Client sélectionné</div>
+                                        <div class="invalid-feedback">Veuillez sélectionner un client</div>
+                                    </div>
+                                    
+                                    <div class="form-group-modern">
+                                        <label for="produit_id" class="form-label-modern">
+                                            <i class="fas fa-box"></i>Produit<span class="required-star">*</span>
+                                        </label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-fish"></i>
+                                            <select name="produit_id" id="produit_id" class="form-select-modern" required>
+                                                <option value="">Sélectionner un produit...</option>
+                                                <% if (produits && produits.length > 0) { %>
+                                                    <% produits.forEach(produit => { %>
+                                                        <option value="<%= produit.id %>" 
+                                                            <%= produit.id == commande.produit_id ? 'selected' : '' %>>
+                                                            <%= produit.nom %>
+                                                        </option>
+                                                    <% }) %>
+                                                <% } else { %>
+                                                    <option value="">Aucun produit disponible</option>
+                                                <% } %>
+                                            </select>
+                                        </div>
+                                        <div class="valid-feedback">Produit sélectionné</div>
+                                        <div class="invalid-feedback">Veuillez sélectionner un produit</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- SECTION DÉTAILS DE LA COMMANDE -->
+                                <h5 class="text-primary mb-3 mt-4">
+                                    <i class="fas fa-clipboard-list me-2"></i>Détails de la commande
+                                </h5>
+                                
+                                <div class="form-row-modern">
+                                    <div class="form-group-modern">
+                                        <label for="quantite" class="form-label-modern">
+                                            <i class="fas fa-balance-scale"></i>Quantité<span class="required-star">*</span>
+                                        </label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-weight-hanging"></i>
+                                            <input type="number" step="0.01" class="form-control-modern" 
+                                                   id="quantite" name="quantite" required 
+                                                   placeholder="Ex: 2.5" min="0.01" max="999999.99" 
+                                                   value="<%= commande.quantite %>">
+                                        </div>
+                                        <div class="valid-feedback">Quantité valide</div>
+                                        <div class="invalid-feedback">La quantité doit être un nombre positif (minimum 0.01)</div>
+                                    </div>
+                                    
+                                    <div class="form-group-modern">
+                                        <label for="date_commande" class="form-label-modern">
+                                            <i class="fas fa-calendar-day"></i>Date de commande<span class="required-star">*</span>
+                                        </label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-calendar"></i>
+                                            <input type="date" class="form-control-modern" 
+                                                   id="date_commande" name="date_commande" 
+                                                   value="<%= new Date(commande.date_commande).toISOString().split('T')[0] %>" required>
+                                        </div>
+                                        <div class="valid-feedback">Date valide</div>
+                                        <div class="invalid-feedback">Veuillez sélectionner une date valide</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- SECTION STATUT -->
+                                <div class="form-group-modern">
+                                    <label for="statut" class="form-label-modern">
+                                        <i class="fas fa-tasks"></i>Statut de la commande
+                                    </label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-flag"></i>
+                                        <select name="statut" id="statut" class="form-select-modern">
+                                            <option value="en_attente" <%= commande.statut == 'en_attente' ? 'selected' : '' %>>
+                                                <span class="status-indicator status-en_attente"></span>⏳ En attente
+                                            </option>
+                                            <option value="validée" <%= commande.statut == 'validée' ? 'selected' : '' %>>
+                                                <span class="status-indicator status-validee"></span>✅ Validée
+                                            </option>
+                                            <option value="annulée" <%= commande.statut == 'annulée' ? 'selected' : '' %>>
+                                                <span class="status-indicator status-annulee"></span>❌ Annulée
+                                            </option>
+                                            <option value="livrée" <%= commande.statut == 'livrée' ? 'selected' : '' %>>
+                                                <span class="status-indicator status-livree"></span>🚚 Livrée
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="text-muted small mt-1">Mettre à jour le statut de la commande</div>
+                                </div>
+                                
+                                <!-- BOUTONS -->
+                                <div class="d-flex gap-3 justify-content-end mt-4 pt-3 border-top">
+                                    <a href="/commandes" class="btn btn-cancel btn-form-modern">
+                                        <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                                    </a>
+                                    <button type="submit" class="btn btn-submit btn-form-modern" id="submitBtn">
+                                        <i class="fas fa-save me-2"></i>Mettre à jour
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('editForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Éléments du formulaire
+            const clientId = document.getElementById('client_id');
+            const produitId = document.getElementById('produit_id');
+            const quantite = document.getElementById('quantite');
+            const dateCommande = document.getElementById('date_commande');
+            const statut = document.getElementById('statut');
+
+            // Validation Bootstrap
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })();
+
+            // Animation des champs au focus
+            const inputs = document.querySelectorAll('.form-control-modern, .form-select-modern');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('focused');
+                    validateField(this);
+                });
+            });
+
+            // Validation en temps réel
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    validateField(this);
+                    validateForm();
+                });
+                
+                input.addEventListener('change', function() {
+                    validateField(this);
+                    validateForm();
+                });
+            });
+
+            // Validation spécifique pour la quantité
+            quantite.addEventListener('change', function() {
+                if (this.value < 0.01) {
+                    this.value = 1.00;
+                }
+                validateField(this);
+            });
+
+            // Empêcher les dates passées
+            const today = new Date().toISOString().split('T')[0];
+            dateCommande.min = today;
+
+            // Fonction de validation d'un champ
+            function validateField(field) {
+                const value = field.value.trim();
+                
+                // Réinitialiser les classes
+                field.classList.remove('is-valid', 'is-invalid');
+                
+                // Validation selon le type de champ
+                if (field.hasAttribute('required') && !value) {
+                    field.classList.add('is-invalid');
+                    return false;
+                }
+                
+                switch(field.type) {
+                    case 'number':
+                        const min = parseFloat(field.getAttribute('min')) || 0;
+                        const max = parseFloat(field.getAttribute('max')) || Infinity;
+                        const numValue = parseFloat(value);
+                        
+                        if (isNaN(numValue) || numValue < min || numValue > max) {
+                            field.classList.add('is-invalid');
+                            return false;
+                        }
+                        break;
+                        
+                    case 'date':
+                        if (value < today) {
+                            field.classList.add('is-invalid');
+                            return false;
+                        }
+                        break;
+                }
+                
+                if (value) {
+                    field.classList.add('is-valid');
+                }
+                return true;
+            }
+
+            // Validation complète du formulaire
+            function validateForm() {
+                let isValid = true;
+                const requiredFields = [clientId, produitId, quantite, dateCommande];
+                
+                // Validation des champs requis
+                requiredFields.forEach(field => {
+                    if (!validateField(field)) {
+                        isValid = false;
+                    }
+                });
+                
+                submitBtn.disabled = !isValid;
+                return isValid;
+            }
+
+            // Gestion des erreurs serveur
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('error')) {
+                showErrorToast(urlParams.get('error'));
+            }
+            
+            function showErrorToast(message) {
+                const toast = document.createElement('div');
+                toast.className = 'alert alert-danger alert-dismissible fade show position-fixed';
+                toast.style.top = '20px';
+                toast.style.right = '20px';
+                toast.style.zIndex = '9999';
+                toast.innerHTML = `
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 5000);
+            }
+
+            // Validation initiale
+            validateForm();
+            
+            // Focus sur le premier champ
+            setTimeout(() => {
+                clientId.focus();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

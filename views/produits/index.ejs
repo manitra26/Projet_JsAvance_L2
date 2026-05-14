@@ -1,0 +1,591 @@
+<!-- STYLE CSS PERSONNALISÉ -->
+<style>
+  .stat-card {
+      transition: all 0.3s ease;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+  }
+  
+  .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+  
+  .stock-card {
+      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      color: white;
+  }
+  
+  .surveiller-card {
+      background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+      color: white;
+  }
+  
+  .pulse-animation {
+      animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+  }
+  
+  .table-modern {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  
+  .table-modern thead th {
+      background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 15px;
+  }
+  
+  .table-modern tbody tr {
+      transition: all 0.3s ease;
+  }
+  
+  .table-modern tbody tr:hover {
+      background-color: #f8f9fa;
+      transform: translateX(5px);
+  }
+  
+  .btn-modern {
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+  }
+  
+  .btn-modern:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  
+  .badge-quantite {
+      font-size: 0.9em;
+      padding: 5px 10px;
+      border-radius: 20px;
+  }
+  
+  .header-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+  
+  /* Styles pour la recherche */
+  .search-container {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+  }
+  
+  .search-box {
+      position: relative;
+      max-width: 500px;
+  }
+  
+  .search-input {
+      border-radius: 25px;
+      padding: 12px 20px 12px 45px;
+      border: 2px solid #e9ecef;
+      font-size: 16px;
+      transition: all 0.3s ease;
+  }
+  
+  .search-input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+  }
+  
+  .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+      z-index: 2;
+  }
+  
+  .search-results-info {
+      font-size: 0.9em;
+      color: #6c757d;
+      margin-top: 10px;
+  }
+  
+  .no-results {
+      text-align: center;
+      padding: 40px;
+      color: #6c757d;
+  }
+  
+  .highlight {
+      background-color: #fff3cd;
+      font-weight: bold;
+      padding: 2px 4px;
+      border-radius: 3px;
+  }
+  
+  .filter-badge {
+      cursor: pointer;
+      transition: all 0.3s ease;
+  }
+  
+  .filter-badge:hover {
+      transform: scale(1.05);
+  }
+</style>
+
+<!-- HEADER AVEC GRADIENT -->
+<div class="header-section">
+  <div class="d-flex justify-content-between align-items-center">
+      <div>
+          <h1 class="display-4 fw-bold mb-2">📦 Gestion des Produits</h1>
+          <p class="lead mb-0">Gérez efficacement les produits poissons</p>
+      </div>
+      <a href="/produits/create" class="btn btn-light btn-lg btn-modern">
+          <i class="fas fa-plus-circle me-2"></i> Nouveau Produit
+      </a>
+  </div>
+</div>
+
+<!-- BARRE DE RECHERCHE -->
+<div class="search-container">
+  <div class="row align-items-center">
+      <div class="col-md-8">
+          <div class="search-box">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" class="form-control search-input" 
+                     id="searchInput" placeholder="Rechercher par nom, ID ou type de produit...">
+          </div>
+          <div class="search-results-info" id="searchResultsInfo">
+              Tapez pour rechercher parmi <%= produits.length %> produits
+          </div>
+      </div>
+      <div class="col-md-4 text-end">
+          <div class="btn-group" role="group">
+              <button type="button" class="btn btn-outline-primary btn-modern" id="filterLowStock">
+                  <i class="fas fa-exclamation-triangle me-2"></i>Stock faible
+              </button>
+              <button type="button" class="btn btn-outline-success btn-modern" id="filterAll">
+                  <i class="fas fa-list me-2"></i>Tous
+              </button>
+          </div>
+      </div>
+  </div>
+  
+  <!-- FILTRES RAPIDES -->
+  <div class="mt-3" id="quickFilters">
+      <small class="text-muted me-2">Filtres rapides :</small>
+      <span class="badge bg-warning filter-badge me-2" data-filter="stock_faible">Stock faible</span>
+      <span class="badge bg-danger filter-badge me-2" data-filter="stock_zero">Stock épuisé</span>
+      <span class="badge bg-info filter-badge me-2" data-filter="frais">Produits frais</span>
+      <span class="badge bg-secondary filter-badge" data-filter="peremption">Péremption proche</span>
+  </div>
+</div>
+
+<!-- STATISTIQUES AVEC ANIMATIONS -->
+<div class="row mb-5">
+  <div class="col-md-6 mb-4">
+      <div class="card stat-card stock-card">
+          <div class="card-body text-center p-4">
+              <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                      <h5 class="card-title mb-3"><i class="fas fa-boxes me-2"></i>Produits en stock</h5>
+                      <h1 class="display-2 fw-bold mb-0" id="totalProducts"><%= produitsStockes %></h1>
+                      <p class="mb-0">Total des produits disponibles</p>
+                  </div>
+                  <div class="display-1">
+                      📊
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  <div class="col-md-6 mb-4">
+      <div class="card stat-card surveiller-card <%= produitsASurveiller > 0 ? 'pulse-animation' : '' %>">
+          <div class="card-body text-center p-4">
+              <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                      <h5 class="card-title mb-3"><i class="fas fa-exclamation-triangle me-2"></i>Produits à surveiller</h5>
+                      <h1 class="display-2 fw-bold mb-0" id="lowStockProducts"><%= produitsASurveiller %></h1>
+                      <p class="mb-0">Quantité ≤ 3 unités</p>
+                  </div>
+                  <div class="display-1">
+                      ⚠️
+                  </div>
+              </div>
+              
+              <!-- BOUTON SURVEILLER -->
+              <% if (produitsASurveiller > 0) { %>
+                  <div class="mt-3">
+                      <a href="/produits/surveiller" class="btn btn-light btn-modern">
+                          <i class="fas fa-eye me-2"></i> Voir les détails
+                      </a>
+                  </div>
+              <% } else { %>
+                  <div class="mt-3">
+                      <span class="badge bg-light text-success fs-6 p-2">✅ Stock optimal</span>
+                  </div>
+              <% } %>
+          </div>
+      </div>
+  </div>
+</div>
+
+<!-- TABLEAU MODERNE -->
+<div class="card table-modern">
+  <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+      <h4 class="mb-0"><i class="fas fa-list me-2"></i>Listes des Produits</h4>
+      <div class="d-flex align-items-center">
+          <small class="text-muted me-3" id="tableCount">Affichage de <%= produits.length %> produits</small>
+      </div>
+  </div>
+  <div class="card-body p-0">
+      <div class="table-responsive">
+          <table class="table table-hover mb-0">
+              <thead class="table-dark">
+                  <tr>
+                      <th width="60">ID</th>
+                      <th>Nom</th>
+                      <th>Type</th>
+                      <th width="120">Quantité</th>
+                      <th width="100">Unité</th>
+                      <th width="120">Prix</th>
+                      <th width="120">Date Arrivée</th>
+                      <th width="140">Date Péremption</th>
+                      <th>Fournisseur</th>
+                      <th width="100">Statut</th>
+                      <th width="200" class="text-center">Actions</th>
+                  </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                  <% if (produits && produits.length > 0) { %>
+                      <% produits.forEach(produit => { 
+                          const quantite = parseFloat(produit.quantite);
+                          let badgeClass = 'bg-success';
+                          if (quantite === 0) badgeClass = 'bg-danger';
+                          else if (quantite <= 3) badgeClass = 'bg-warning text-dark';
+                      %>
+                          <tr class="product-row" 
+                              data-id="<%= produit.id %>" 
+                              data-nom="<%= produit.nom.toLowerCase() %>"
+                              data-type="<%= produit.type_poisson.toLowerCase() %>"
+                              data-quantite="<%= quantite %>"
+                              data-statut="<%= produit.statut %>"
+                              data-peremption="<%= new Date(produit.date_peremption).getTime() %>">
+                              <td><span class="badge bg-secondary">N°<%= produit.id %></span></td>
+                              <td>
+                                  <strong><%= produit.nom %></strong>
+                              </td>
+                              <td><%= produit.type_poisson %></td>
+                              <td>
+                                  <span class="badge badge-quantite <%= badgeClass %>">
+                                      <%= produit.quantite %>
+                                  </span>
+                              </td>
+                              <td>
+                                  <span class="badge bg-info"><%= produit.unite_mesure || 'N/A' %></span>
+                              </td>
+                              <td>
+                                  <strong><%= parseFloat(produit.prix_unitaire).toLocaleString('fr-FR') %> Ar</strong>
+                              </td>
+                              <td>
+                                  <small class="text-muted"><%= new Date(produit.date_arrivee).toLocaleDateString('fr-FR') %></small>
+                              </td>
+                              <td>
+                                  <% const peremption = new Date(produit.date_peremption);
+                                     const aujourdhui = new Date();
+                                     const diffJours = Math.ceil((peremption - aujourdhui) / (1000 * 60 * 60 * 24));
+                                     let textClass = 'text-muted';
+                                     if (diffJours < 30) textClass = 'text-warning';
+                                     if (diffJours < 7) textClass = 'text-danger';
+                                  %>
+                                  <small class="<%= textClass %>">
+                                      <%= peremption.toLocaleDateString('fr-FR') %>
+                                  </small>
+                              </td>
+                              <td><%= produit.fournisseur %></td>
+                              <td>
+                                  <% let statutClass = 'bg-secondary';
+                                     if (produit.statut === 'frais') statutClass = 'bg-success';
+                                     else if (produit.statut === 'congelé') statutClass = 'bg-primary';
+                                     else if (produit.statut === 'surgelé') statutClass = 'bg-info';
+                                  %>
+                                  <span class="badge <%= statutClass %>"><%= produit.statut %></span>
+                              </td>
+                              <td class="text-center">
+                                  <div class="btn-group" role="group">
+                                      <a href="/produits/edit/<%= produit.id %>" class="btn btn-warning btn-sm btn-modern">
+                                          <i class="fas fa-edit"></i>
+                                      </a>
+                                      <a href="/produits/delete/<%= produit.id %>" class="btn btn-danger btn-sm btn-modern" onclick="return confirm('Confirmer la suppression ?')">
+                                          <i class="fas fa-trash"></i>
+                                      </a>
+                                  </div>
+                              </td>
+                          </tr>
+                      <% }) %>
+                  <% } else { %>
+                      <tr>
+                          <td colspan="11" class="text-center py-5">
+                              <div class="text-muted">
+                                  <i class="fas fa-inbox fa-3x mb-3"></i>
+                                  <h5>Aucun produit trouvé</h5>
+                                  <p>Commencez par ajouter votre premier produit</p>
+                                  <a href="/produits/create" class="btn btn-success btn-modern">
+                                      <i class="fas fa-plus me-2"></i>Ajouter un produit
+                                  </a>
+                              </div>
+                          </td>
+                      </tr>
+                  <% } %>
+              </tbody>
+          </table>
+      </div>
+  </div>
+</div>
+
+<!-- SCRIPT POUR RECHERCHE ET FILTRES -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const searchInput = document.getElementById('searchInput');
+      const productsTableBody = document.getElementById('productsTableBody');
+      const searchResultsInfo = document.getElementById('searchResultsInfo');
+      const tableCount = document.getElementById('tableCount');
+      const totalProducts = document.getElementById('totalProducts');
+      const lowStockProducts = document.getElementById('lowStockProducts');
+      
+      const productRows = document.querySelectorAll('.product-row');
+      let currentFilter = 'all';
+      let currentSearchTerm = '';
+
+      // Animation au chargement de la page
+      const cards = document.querySelectorAll('.stat-card');
+      cards.forEach((card, index) => {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px)';
+          
+          setTimeout(() => {
+              card.style.transition = 'all 0.6s ease';
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+          }, index * 200);
+      });
+
+      // Surlignement des produits à faible quantité
+      function highlightLowStock() {
+          const rows = document.querySelectorAll('.product-row');
+          rows.forEach(row => {
+              const quantiteBadge = row.querySelector('.badge-quantite');
+              if (quantiteBadge && quantiteBadge.classList.contains('bg-warning')) {
+                  row.style.borderLeft = '4px solid #ffc107';
+              }
+              if (quantiteBadge && quantiteBadge.classList.contains('bg-danger')) {
+                  row.style.borderLeft = '4px solid #dc3545';
+              }
+          });
+      }
+
+      highlightLowStock();
+
+      // Fonction de recherche
+      function performSearch() {
+          const searchTerm = searchInput.value.toLowerCase().trim();
+          currentSearchTerm = searchTerm;
+          
+          let visibleCount = 0;
+          let lowStockCount = 0;
+
+          productRows.forEach(row => {
+              const id = row.getAttribute('data-id');
+              const nom = row.getAttribute('data-nom');
+              const type = row.getAttribute('data-type');
+              const quantite = parseFloat(row.getAttribute('data-quantite'));
+              
+              let shouldShow = true;
+
+              // Application du filtre courant
+              switch(currentFilter) {
+                  case 'stock_faible':
+                      shouldShow = quantite <= 3 && quantite > 0;
+                      break;
+                  case 'stock_zero':
+                      shouldShow = quantite === 0;
+                      break;
+                  case 'frais':
+                      shouldShow = row.getAttribute('data-statut') === 'frais';
+                      break;
+                  case 'peremption':
+                      const peremption = parseInt(row.getAttribute('data-peremption'));
+                      const aujourdhui = new Date().getTime();
+                      const diffJours = Math.ceil((peremption - aujourdhui) / (1000 * 60 * 60 * 24));
+                      shouldShow = diffJours < 30;
+                      break;
+                  default:
+                      shouldShow = true;
+              }
+
+              // Application de la recherche
+              if (shouldShow && searchTerm) {
+                  shouldShow = id.includes(searchTerm) || 
+                             nom.includes(searchTerm) || 
+                             type.includes(searchTerm);
+              }
+
+              // Mise à jour de l'affichage
+              if (shouldShow) {
+                  row.style.display = '';
+                  visibleCount++;
+                  
+                  // Mise en évidence du terme recherché
+                  if (searchTerm) {
+                      const nomCell = row.cells[1];
+                      const typeCell = row.cells[2];
+                      
+                      highlightText(nomCell, searchTerm);
+                      highlightText(typeCell, searchTerm);
+                  }
+              } else {
+                  row.style.display = 'none';
+              }
+
+              // Comptage du stock faible
+              if (quantite <= 3 && quantite > 0) {
+                  lowStockCount++;
+              }
+          });
+
+          // Mise à jour des informations
+          updateResultsInfo(visibleCount, searchTerm);
+          updateStatistics(visibleCount, lowStockCount);
+      }
+
+      // Fonction de surlignement du texte
+      function highlightText(element, searchTerm) {
+          const text = element.textContent;
+          const regex = new RegExp(`(${searchTerm})`, 'gi');
+          element.innerHTML = text.replace(regex, '<span class="highlight">$1</span>');
+      }
+
+      // Mise à jour des informations de résultats
+      function updateResultsInfo(visibleCount, searchTerm) {
+          const totalCount = productRows.length;
+          
+          if (searchTerm) {
+              if (visibleCount === 0) {
+                  searchResultsInfo.innerHTML = `<span class="text-danger">Aucun résultat trouvé pour "${searchTerm}"</span>`;
+              } else {
+                  searchResultsInfo.innerHTML = `<span class="text-success">${visibleCount} produit(s) trouvé(s) pour "${searchTerm}"</span>`;
+              }
+          } else {
+              if (currentFilter !== 'all') {
+                  const filterNames = {
+                      'stock_faible': 'stock faible',
+                      'stock_zero': 'stock épuisé',
+                      'frais': 'produits frais',
+                      'peremption': 'péremption proche'
+                  };
+                  searchResultsInfo.innerHTML = `${visibleCount} produit(s) avec ${filterNames[currentFilter]}`;
+              } else {
+                  searchResultsInfo.innerHTML = `Affichage de ${visibleCount} produit(s) sur ${totalCount}`;
+              }
+          }
+          
+          tableCount.textContent = `Affichage de ${visibleCount} produit(s)`;
+      }
+
+      // Mise à jour des statistiques
+      function updateStatistics(visibleCount, lowStockCount) {
+          totalProducts.textContent = visibleCount;
+          lowStockProducts.textContent = lowStockCount;
+          
+          // Animation pour le stock faible
+          const lowStockCard = document.querySelector('.surveiller-card');
+          if (lowStockCount > 0) {
+              lowStockCard.classList.add('pulse-animation');
+          } else {
+              lowStockCard.classList.remove('pulse-animation');
+          }
+      }
+
+      // Événements de recherche
+      searchInput.addEventListener('input', function() {
+          performSearch();
+      });
+
+      // Filtres rapides
+      document.querySelectorAll('.filter-badge').forEach(badge => {
+          badge.addEventListener('click', function() {
+              currentFilter = this.getAttribute('data-filter');
+              searchInput.value = ''; // Réinitialiser la recherche
+              performSearch();
+              
+              // Mise en évidence du filtre actif
+              document.querySelectorAll('.filter-badge').forEach(b => {
+                  b.classList.remove('bg-primary', 'text-white');
+              });
+              this.classList.add('bg-primary', 'text-white');
+          });
+      });
+
+      // Boutons de filtre
+      document.getElementById('filterLowStock').addEventListener('click', function() {
+          currentFilter = 'stock_faible';
+          searchInput.value = '';
+          performSearch();
+      });
+
+      document.getElementById('filterAll').addEventListener('click', function() {
+          currentFilter = 'all';
+          searchInput.value = '';
+          performSearch();
+          
+          // Réinitialiser les badges de filtre
+          document.querySelectorAll('.filter-badge').forEach(b => {
+              b.classList.remove('bg-primary', 'text-white');
+          });
+      });
+
+      // Fonction d'export
+      document.getElementById('exportBtn').addEventListener('click', function() {
+          const visibleProducts = [];
+          document.querySelectorAll('.product-row').forEach(row => {
+              if (row.style.display !== 'none') {
+                  const cells = row.cells;
+                  visibleProducts.push({
+                      id: cells[0].textContent,
+                      nom: cells[1].textContent,
+                      type: cells[2].textContent,
+                      quantite: cells[3].textContent,
+                      prix: cells[5].textContent
+                  });
+              }
+          });
+          
+          // Simuler un export (à adapter selon vos besoins)
+          alert(`Export de ${visibleProducts.length} produits préparé !`);
+      });
+
+      // Raccourci clavier pour la recherche (Ctrl+F)
+      document.addEventListener('keydown', function(e) {
+          if (e.ctrlKey && e.key === 'f') {
+              e.preventDefault();
+              searchInput.focus();
+          }
+      });
+  });
+</script>

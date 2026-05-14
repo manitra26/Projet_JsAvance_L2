@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corbeille - Clients Supprimés</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            --warning-gradient: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            --danger-gradient: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+        
+        body {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .modern-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: none;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .table-header {
+            background: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
+            color: white;
+            padding: 25px;
+        }
+        
+        .table-modern {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+        
+        .table-modern thead th {
+            background: #f8f9fa;
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .table-modern tbody td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+        
+        .table-modern tbody tr {
+            transition: all 0.3s ease;
+        }
+        
+        .table-modern tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .btn-modern {
+            border-radius: 12px;
+            padding: 8px 20px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .btn-success-modern {
+            background: var(--success-gradient);
+            color: white;
+        }
+        
+        .btn-warning-modern {
+            background: var(--warning-gradient);
+            color: white;
+        }
+        
+        .btn-danger-modern {
+            background: var(--danger-gradient);
+            color: white;
+        }
+        
+        .btn-secondary-modern {
+            background: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
+            color: white;
+        }
+        
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .badge-modern {
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-weight: 600;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .deleted-item {
+            opacity: 0.8;
+            background-color: #fff9f9;
+        }
+        
+        .deleted-item:hover {
+            opacity: 1;
+            background-color: #fff5f5;
+        }
+        
+        .animation-fade-in {
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Carte principale -->
+        <div class="modern-card animation-fade-in">
+            <!-- En-tête de la table -->
+            <div class="table-header">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h2 class="mb-0">
+                            <i class="fas fa-trash me-2"></i>Corbeille
+                        </h2>
+                        <p class="mb-0 mt-2 opacity-75">Éléments supprimés - Ils seront définitivement effacés après 30 jours</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="d-flex gap-2 justify-content-end">
+                            <!-- Bouton Vider la corbeille -->
+                            <form action="/corbeille/vider" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-danger-modern btn-modern" 
+                                        onclick="return confirm('Êtes-vous sûr de vouloir vider toute la corbeille ? Cette action est irréversible.')">
+                                    <i class="fas fa-broom me-2"></i>Vider la corbeille
+                                </button>
+                            </form>
+                            <!-- Bouton Retour -->
+                            <a href="/clients" class="btn btn-secondary-modern btn-modern">
+                                <i class="fas fa-arrow-left me-2"></i>Retour
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corps de la table -->
+            <div class="table-responsive">
+                <% if (corbeilleItems && corbeilleItems.length > 0) { %>
+                    <table class="table table-modern">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Table d'origine</th>
+                                <th>ID d'origine</th>
+                                <th>Données</th>
+                                <th>Date suppression</th>
+                                <th>Supprimé par</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% corbeilleItems.forEach((item, index) => { %>
+                                <tr class="deleted-item">
+                                    <td><strong><%= index + 1 %></strong></td>
+                                    <td>
+                                        <span class="badge bg-primary badge-modern"><%= item.table_origine %></span>
+                                    </td>
+                                    <td><%= item.id_origine %></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary" type="button" 
+                                                data-bs-toggle="collapse" data-bs-target="#data<%= item.id %>">
+                                            <i class="fas fa-eye me-1"></i>Voir les données
+                                        </button>
+                                        <div class="collapse mt-2" id="data<%= item.id %>">
+                                            <pre class="bg-light p-3 rounded"><code><%= JSON.stringify(item.donnees, null, 2) %></code></pre>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-calendar me-2 text-muted"></i>
+                                        <%= new Date(item.date_suppression).toLocaleDateString('fr-FR') %>
+                                        <br>
+                                        <small class="text-muted"><%= new Date(item.date_suppression).toLocaleTimeString('fr-FR') %></small>
+                                    </td>
+                                    <td>
+                                        <% if (item.supprime_par) { %>
+                                            <i class="fas fa-user me-2 text-muted"></i>
+                                            <%= item.supprime_par %>
+                                        <% } else { %>
+                                            <span class="text-muted">Système</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <!-- Bouton Restaurer -->
+                                            <form action="/corbeille/restaurer/<%= item.id %>" method="POST" class="d-inline">
+                                                <button type="submit" class="btn btn-success-modern btn-modern btn-sm"
+                                                        onclick="return confirm('Restaurer cet élément ?')">
+                                                    <i class="fas fa-undo"></i>
+                                                </button>
+                                            </form>
+                                            <!-- Bouton Supprimer définitivement -->
+                                            <form action="/corbeille/supprimer/<%= item.id %>" method="POST" class="d-inline">
+                                                <button type="submit" class="btn btn-danger-modern btn-modern btn-sm"
+                                                        onclick="return confirm('Supprimer définitivement cet élément ? Cette action est irréversible.')">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <div class="empty-state">
+                        <i class="fas fa-trash"></i>
+                        <h4>Corbeille vide</h4>
+                        <p class="mb-4">Aucun élément supprimé pour le moment</p>
+                        <a href="/clients" class="btn btn-secondary-modern btn-modern">
+                            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                        </a>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation au chargement
+            const cards = document.querySelectorAll('.modern-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

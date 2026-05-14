@@ -1,0 +1,398 @@
+<!-- STYLE CSS PERSONNALISÉ POUR LE FORMULAIRE -->
+<style>
+  .form-modern {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      min-height: 100vh;
+      padding: 30px 0;
+  }
+  
+  .form-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border: none;
+      overflow: hidden;
+  }
+  
+  .form-header {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      color: #343a40;
+      padding: 30px;
+      text-align: center;
+  }
+  
+  .form-body {
+      padding: 40px;
+  }
+  
+  .form-group-modern {
+      margin-bottom: 25px;
+      position: relative;
+  }
+  
+  .form-label-modern {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+  }
+  
+  .form-label-modern i {
+      margin-right: 10px;
+      color: #f5576c;
+  }
+  
+  .form-control-modern {
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background-color: #f8f9fa;
+  }
+  
+  .form-control-modern:focus {
+      border-color: #f5576c;
+      box-shadow: 0 0 0 0.2rem rgba(245, 87, 108, 0.25);
+      background-color: white;
+      transform: translateY(-2px);
+  }
+  
+  .form-select-modern {
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background-color: #f8f9fa;
+  }
+  
+  .form-select-modern:focus {
+      border-color: #f5576c;
+      box-shadow: 0 0 0 0.2rem rgba(245, 87, 108, 0.25);
+      background-color: white;
+  }
+  
+  .btn-form-modern {
+      border-radius: 12px;
+      padding: 12px 30px;
+      font-weight: 600;
+      border: none;
+      transition: all 0.3s ease;
+      font-size: 16px;
+  }
+  
+  .btn-update {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      color: #343a40;
+  }
+  
+  .btn-update:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 154, 158, 0.4);
+      color: #343a40;
+  }
+  
+  .btn-cancel {
+      background: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
+      color: white;
+  }
+  
+  .btn-cancel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+  }
+  
+  .input-icon {
+      position: relative;
+  }
+  
+  .input-icon i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f5576c;
+      z-index: 2;
+  }
+  
+  .input-icon .form-control-modern {
+      padding-left: 45px;
+  }
+  
+  .required-star {
+      color: #dc3545;
+      margin-left: 4px;
+  }
+  
+  .form-row-modern {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+  }
+  
+  .product-badge {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      color: #343a40;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 10px;
+  }
+  
+  @media (max-width: 768px) {
+      .form-row-modern {
+          grid-template-columns: 1fr;
+      }
+      
+      .form-body {
+          padding: 20px;
+      }
+  }
+  
+  .animation-fade-in {
+      animation: fadeInUp 0.6s ease;
+  }
+  
+  @keyframes fadeInUp {
+      from {
+          opacity: 0;
+          transform: translateY(30px);
+      }
+      to {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+  
+  .info-alert {
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      border: none;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 30px;
+  }
+</style>
+
+<div class="form-modern">
+  <div class="container">
+      <div class="row justify-content-center">
+          <div class="col-lg-8 col-md-10">
+              <div class="form-card animation-fade-in">
+                  <!-- HEADER DU FORMULAIRE -->
+                  <div class="form-header">
+                      <h1 class="display-5 fw-bold mb-3">
+                          <i class="fas fa-edit me-2"></i>Modifier le Produit
+                      </h1>
+                      <div class="product-badge">
+                          <i class="fas fa-fish me-2"></i>ID: N°<%= produit.id %>
+                      </div>
+                      <p class="lead mb-0">Modifiez les informations du produit sélectionné</p>
+                  </div>
+                  
+                  <!-- ALERTE D'INFORMATION -->
+                  <div class="info-alert">
+                      <div class="d-flex align-items-center">
+                          <i class="fas fa-info-circle me-3 fs-4"></i>
+                          <div>
+                              <h6 class="mb-1">Modification en cours</h6>
+                              <p class="mb-0">Vous modifiez actuellement le produit : <strong>"<%= produit.nom %>"</strong></p>
+                          </div>
+                      </div>
+                  </div>
+                  
+                  <!-- CORPS DU FORMULAIRE -->
+                  <div class="form-body">
+                      <form action="/produits/edit/<%= produit.id %>" method="POST" class="needs-validation" novalidate>
+                          <!-- LIGNE 1 : Nom et Type -->
+                          <div class="form-row-modern">
+                              <div class="form-group-modern">
+                                  <label for="nom" class="form-label-modern">
+                                      <i class="fas fa-tag"></i>Nom du produit<span class="required-star">*</span>
+                                  </label>
+                                  <div class="input-icon">
+                                      <i class="fas fa-fish"></i>
+                                      <input type="text" class="form-control form-control-modern" 
+                                             id="nom" name="nom" value="<%= produit.nom %>" required 
+                                             placeholder="Ex: Saumon, Thon, Crevette...">
+                                  </div>
+                                  <div class="invalid-feedback">Veuillez entrer un nom de produit.</div>
+                              </div>
+                              
+                              <div class="form-group-modern">
+                                  <label for="type_poisson" class="form-label-modern">
+                                      <i class="fas fa-water"></i>Type de poisson<span class="required-star">*</span>
+                                  </label>
+                                  <div class="input-icon">
+                                      <i class="fas fa-filter"></i>
+                                      <input type="text" class="form-control form-control-modern" 
+                                             id="type_poisson" name="type_poisson" value="<%= produit.type_poisson %>" required 
+                                             placeholder="Ex: Poisson de mer, Crustacé...">
+                                  </div>
+                                  <div class="invalid-feedback">Veuillez entrer un type de poisson.</div>
+                              </div>
+                          </div>
+                          
+                          <!-- LIGNE 2 : Quantité et Unité -->
+                          <div class="form-row-modern">
+                              <div class="form-group-modern">
+                                  <label for="quantite" class="form-label-modern">
+                                      <i class="fas fa-balance-scale"></i>Quantité<span class="required-star">*</span>
+                                  </label>
+                                  <div class="input-icon">
+                                      <i class="fas fa-weight-hanging"></i>
+                                      <input type="number" step="0.01" class="form-control form-control-modern" 
+                                             id="quantite" name="quantite" value="<%= produit.quantite %>" required 
+                                             placeholder="0.00" min="0">
+                                  </div>
+                                  <div class="invalid-feedback">Veuillez entrer une quantité valide.</div>
+                              </div>
+                              
+                              <div class="form-group-modern">
+                                  <label for="unite_mesure" class="form-label-modern">
+                                      <i class="fas fa-ruler"></i>Unité de mesure
+                                  </label>
+                                  <select name="unite_mesure" id="unite_mesure" class="form-select form-select-modern">
+                                      <option value="kg" <%= produit.unite_mesure == 'kg' ? 'selected' : '' %>>Kilogramme (kg)</option>
+                                      <option value="pièce" <%= produit.unite_mesure == 'pièce' ? 'selected' : '' %>>Pièce</option>
+                                  </select>
+                              </div>
+                          </div>
+                          
+                          <!-- LIGNE 3 : Prix et Statut -->
+                          <div class="form-row-modern">
+                              <div class="form-group-modern">
+                                  <label for="prix_unitaire" class="form-label-modern">
+                                      <i class="fas fa-money-bill-wave"></i>Prix unitaire (Ar)<span class="required-star">*</span>
+                                  </label>
+                                  <div class="input-icon">
+                                      <i class="fas fa-dollar-sign"></i>
+                                      <input type="number" step="0.01" class="form-control form-control-modern" 
+                                             id="prix_unitaire" name="prix_unitaire" value="<%= produit.prix_unitaire %>" required 
+                                             placeholder="0.00" min="0">
+                                  </div>
+                                  <div class="invalid-feedback">Veuillez entrer un prix unitaire valide.</div>
+                              </div>
+                              
+                              <div class="form-group-modern">
+                                  <label for="statut" class="form-label-modern">
+                                      <i class="fas fa-thermometer-half"></i>Statut
+                                  </label>
+                                  <select name="statut" id="statut" class="form-select form-select-modern">
+                                      <option value="frais" <%= produit.statut == 'frais' ? 'selected' : '' %>>🟢 Frais</option>
+                                      <option value="congelé" <%= produit.statut == 'congelé' ? 'selected' : '' %>>🔵 Congelé</option>
+                                      <option value="surgelé" <%= produit.statut == 'surgelé' ? 'selected' : '' %>>🟣 Surgelé</option>
+                                  </select>
+                              </div>
+                          </div>
+                          
+                          <!-- LIGNE 4 : Dates -->
+                          <div class="form-row-modern">
+                              <div class="form-group-modern">
+                                  <label for="date_arrivee" class="form-label-modern">
+                                      <i class="fas fa-calendar-day"></i>Date d'arrivée<span class="required-star">*</span>
+                                  </label>
+                                  <div class="input-icon">
+                                      <i class="fas fa-shipping-fast"></i>
+                                      <input type="date" class="form-control form-control-modern" 
+                                             id="date_arrivee" name="date_arrivee" 
+                                             value="<%= new Date(produit.date_arrivee).toISOString().split('T')[0] %>" required>
+                                  </div>
+                                  <div class="invalid-feedback">Veuillez entrer une date d'arrivée.</div>
+                              </div>
+                              
+                              <div class="form-group-modern">
+                                  <label for="date_peremption" class="form-label-modern">
+                                      <i class="fas fa-calendar-times"></i>Date de péremption<span class="required-star">*</span>
+                                  </label>
+                                  <div class="input-icon">
+                                      <i class="fas fa-exclamation-triangle"></i>
+                                      <input type="date" class="form-control form-control-modern" 
+                                             id="date_peremption" name="date_peremption" 
+                                             value="<%= new Date(produit.date_peremption).toISOString().split('T')[0] %>" required>
+                                  </div>
+                                  <div class="invalid-feedback">Veuillez entrer une date de péremption.</div>
+                              </div>
+                          </div>
+                          
+                          <!-- Fournisseur -->
+                          <div class="form-group-modern">
+                              <label for="fournisseur" class="form-label-modern">
+                                  <i class="fas fa-truck"></i>Fournisseur
+                              </label>
+                              <div class="input-icon">
+                                  <i class="fas fa-user-tie"></i>
+                                  <input type="text" class="form-control form-control-modern" 
+                                         id="fournisseur" name="fournisseur" value="<%= produit.fournisseur || '' %>" 
+                                         placeholder="Ex: Poissonnerie du Marché...">
+                              </div>
+                          </div>
+                          
+                          <!-- BOUTONS -->
+                          <div class="d-flex gap-3 justify-content-between mt-4 pt-3 border-top">
+                              <a href="/produits" class="btn btn-cancel btn-form-modern">
+                                  <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                              </a>
+                              <div class="d-flex gap-2">
+                                  <a href="/produits/delete/<%= produit.id %>" class="btn btn-danger btn-form-modern" 
+                                     onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')">
+                                      <i class="fas fa-trash me-2"></i>Supprimer
+                                  </a>
+                                  <button type="submit" class="btn btn-update btn-form-modern">
+                                      <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                                  </button>
+                              </div>
+                          </div>
+                      </form>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<!-- SCRIPT POUR ANIMATIONS ET VALIDATION -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      // Animation des champs au focus
+      const inputs = document.querySelectorAll('.form-control-modern, .form-select-modern');
+      inputs.forEach(input => {
+          input.addEventListener('focus', function() {
+              this.parentElement.classList.add('focused');
+          });
+          
+          input.addEventListener('blur', function() {
+              this.parentElement.classList.remove('focused');
+          });
+      });
+      
+      // Validation Bootstrap
+      const forms = document.querySelectorAll('.needs-validation');
+      Array.from(forms).forEach(form => {
+          form.addEventListener('submit', event => {
+              if (!form.checkValidity()) {
+                  event.preventDefault();
+                  event.stopPropagation();
+              }
+              form.classList.add('was-validated');
+          }, false);
+      });
+      
+      // Validation date de péremption
+      const dateArrivee = document.getElementById('date_arrivee');
+      const datePeremption = document.getElementById('date_peremption');
+      
+      dateArrivee.addEventListener('change', function() {
+          datePeremption.min = this.value;
+      });
+      
+      // Afficher un message si la date de péremption est proche
+      const today = new Date().toISOString().split('T')[0];
+      if (datePeremption.value <= today) {
+          datePeremption.style.borderColor = '#dc3545';
+          datePeremption.style.boxShadow = '0 0 0 0.2rem rgba(220, 53, 69, 0.25)';
+      }
+  });
+</script>
